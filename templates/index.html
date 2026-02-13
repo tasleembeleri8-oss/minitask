@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Call Taxi Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+<h1>🚖 Call Taxi Booking</h1>
+<p style="text-align:center;color:gray;">
+Fast.Safe.Rebliable Taxi Service    
+</p>
+
+<form action="/book" method="POST" onsubmit="this.querySelector('button[type=submit]').disabled=true;">
+
+
+<label>Customer ID</label>
+<input type="number" name="customer_id" required>
+
+<label>Pickup Point</label>
+<select name="pickup">
+<option>A</option>
+<option>B</option>
+<option>C</option>
+<option>D</option>
+<option>E</option>
+<option>F</option>
+</select>
+
+<label>Drop Point</label>
+<select name="drop">
+<option>A</option>
+<option>B</option>
+<option>C</option>
+<option>D</option>
+<option>E</option>
+<option>F</option>
+</select>
+
+<label>Pickup Time (24 hr)</label>
+<input type="number" name="time" min="0" max="24" required>
+
+<button type="submit">Book Taxi</button>
+</form>
+
+<button type="reset"
+style="background: #dc3545;margin-top:10px;">
+Clear
+</button>
+
+<form action="/fare" method="POST">
+    <input type="hidden" name="pickup" id="pickup_hidden">
+    <input type="hidden" name="drop" id="drop_hidden">
+
+    <button type="submit" style="background:#28a745; margin-top:10px;">
+        Check Fare
+    </button>
+</form>
+
+
+<a href="/details">View Taxi Details</a>
+</div>
+
+<script>
+const pickup = document.querySelector('select[name="pickup"]');
+const drop = document.querySelector('select[name="drop"]');
+
+document.querySelector('form[action="/fare"]').addEventListener('submit', function(){
+    document.getElementById('pickup_hidden').value = pickup.value;
+    document.getElementById('drop_hidden').value = drop.value;
+});
+</script>
+
+<script>
+if (window.history.replaceState) {
+    window.history.replaceState(null, null, window.location.href);
+}
+</script>
+
+</body>
+
+</html>

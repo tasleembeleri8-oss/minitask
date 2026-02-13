@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Taxi Details</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#eef2f7;
+    text-align:center;
+}
+
+table{
+    border-collapse: collapse;
+    width:80%;
+    margin:auto;
+    margin-bottom:40px;
+    background:white;
+}
+
+th, td{
+    border:1px solid #444;
+    padding:8px;
+}
+
+th{
+    background:#2d89ef;
+    color:white;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Taxi Earnings & Trip History</h1>
+
+{% for taxi in taxis %}
+
+<h2>Taxi-{{ taxi.id }} | Total Earnings: Rs. {{ taxi.total_earnings }}</h2>
+
+{% if taxi.trips %}
+
+<table>
+<tr>
+<th>Booking ID</th>
+<th>Customer ID</th>
+<th>From</th>
+<th>To</th>
+<th>Pickup Time</th>
+<th>Drop Time</th>
+<th>Amount</th>
+</tr>
+
+{% for trip in taxi.trips %}
+<tr>
+<td>{{ trip.booking_id }}</td>
+<td>{{ trip.customer_id }}</td>
+<td>{{ trip.pickup }}</td>
+<td>{{ trip.drop }}</td>
+<td>{{ trip.pickup_time }}</td>
+<td>{{ trip.drop_time }}</td>
+<td>{{ trip.amount }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% else %}
+<p>No trips yet</p>
+{% endif %}
+
+{% endfor %}
+
+<br>
+<a href="/">⬅ Back to Booking</a>
+
+</body>
+</html>
